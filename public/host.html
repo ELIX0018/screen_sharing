@@ -138,40 +138,19 @@
             display: block;
         }
         
-        .grid-overlay {
+        .viewport-indicator {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            box-sizing: border-box;
             pointer-events: none;
             z-index: 10;
         }
         
-        .grid-cell {
-            position: absolute;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .grid-cell.active {
-            border-color: rgba(255, 255, 255, 0.8);
-            background: rgba(255, 255, 255, 0.1);
-        }
-        
-        .grid-cell-label {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        
-        .draggable-image {
+        .image-container {
             position: absolute;
             width: 300px;
             height: 200px;
@@ -184,46 +163,16 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
         
-        .draggable-image:active {
+        .image-container:active {
             cursor: grabbing;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
         
-        .draggable-image img {
+        .image-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             pointer-events: none;
-        }
-        
-        .mouse-cursor {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.8);
-            border: 2px solid #333;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 20;
-            display: none;
-        }
-        
-        .mouse-cursor.show {
-            display: block;
-        }
-        
-        .mouse-cursor-label {
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 10px;
-            white-space: nowrap;
         }
         
         .info-panel {
@@ -235,7 +184,7 @@
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             z-index: 100;
-            min-width: 200px;
+            min-width: 220px;
         }
         
         .info-panel h3 {
@@ -259,6 +208,22 @@
         .info-item span {
             color: #333;
             margin-left: 5px;
+        }
+        
+        .position-badge {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 32px;
+            font-weight: bold;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.7;
         }
         
         .instructions {
@@ -303,35 +268,37 @@
     </div>
     
     <div class="main-container" id="mainContainer">
-        <div class="grid-overlay" id="gridOverlay"></div>
+        <div class="viewport-indicator"></div>
         
-        <div class="draggable-image" id="draggableImage">
+        <div class="image-container" id="imageContainer" style="display: none;">
             <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2NjdlZWEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3NjRiYTIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0idXJsKCNnKSIgcng9IjEwIi8+PHRleHQgeD0iMTUwIiB5PSI4NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5aSr5bGG5LqU5Yqo5rCRPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMTI1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBvcGFjaXR5PSIwLjgiPuWKoOi9veaKpeWbvueJh+aJi+WKoOi9vzwvdGV4dD48L3N2Zz4=" alt="可拖拽测试图片">
         </div>
         
-        <div class="mouse-cursor" id="mouseCursor">
-            <div class="mouse-cursor-label" id="cursorLabel">主机</div>
+        <div class="info-panel" id="infoPanel" style="display: none;">
+            <h3>主机信息</h3>
+            <div class="info-item">
+                <label>配对码：</label>
+                <span id="infoPairCode"></span>
+            </div>
+            <div class="info-item">
+                <label>设备数量：</label>
+                <span id="infoDeviceCount">1</span>
+            </div>
+            <div class="info-item">
+                <label>网格布局：</label>
+                <span id="infoGridLayout">1x1</span>
+            </div>
+            <div class="info-item">
+                <label>我的位置：</label>
+                <span id="infoMyPosition">(0, 0)</span>
+            </div>
         </div>
-    </div>
-    
-    <div class="info-panel" id="infoPanel" style="display: none;">
-        <h3>会话信息</h3>
-        <div class="info-item">
-            <label>配对码：</label>
-            <span id="infoPairCode"></span>
-        </div>
-        <div class="info-item">
-            <label>设备数量：</label>
-            <span id="infoDeviceCount">1</span>
-        </div>
-        <div class="info-item">
-            <label>网格布局：</label>
-            <span id="infoGridLayout">1x1</span>
-        </div>
+        
+        <div class="position-badge" id="positionBadge">(0, 0)</div>
     </div>
     
     <div class="instructions" id="instructions" style="display: none;">
-        <strong>提示：</strong>拖动图片可以跨屏移动，鼠标位置会在所有设备上同步显示
+        <strong>提示：</strong>拖动图片可以跨屏移动，此屏幕显示网格中的一个区块
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
@@ -342,7 +309,12 @@
         let pairCode = null;
         let gridLayout = { rows: 1, cols: 1 };
         let clients = [];
-        let imagePosition = { x: 100, y: 100 };
+        let myPosition = { row: 0, col: 0 };
+        
+        let imageGlobalPosition = { x: 100, y: 100 };
+        const imageWidth = 300;
+        const imageHeight = 200;
+        
         let isDragging = false;
         let dragStartX = 0;
         let dragStartY = 0;
@@ -357,11 +329,10 @@
         const statusInfo = document.getElementById('statusInfo');
         const connectedDevices = document.getElementById('connectedDevices');
         const deviceList = document.getElementById('deviceList');
-        const gridOverlay = document.getElementById('gridOverlay');
-        const draggableImage = document.getElementById('draggableImage');
-        const mouseCursor = document.getElementById('mouseCursor');
+        const imageContainer = document.getElementById('imageContainer');
         const infoPanel = document.getElementById('infoPanel');
         const instructions = document.getElementById('instructions');
+        const positionBadge = document.getElementById('positionBadge');
         
         createSessionBtn.addEventListener('click', () => {
             createSessionBtn.disabled = true;
@@ -384,7 +355,7 @@
                         infoPanel.style.display = 'block';
                         instructions.style.display = 'block';
                         
-                        updateGridLayout();
+                        updateImageVisibility();
                         updateImagePosition();
                     }, 2000);
                 } else {
@@ -399,51 +370,36 @@
             clients = data.clients;
             gridLayout = data.gridLayout;
             
+            const myClient = clients.find(c => c.id === socket.id);
+            if (myClient) {
+                myPosition = myClient.gridPosition;
+            }
+            
             updateDeviceList();
-            updateGridLayout();
             updateInfoPanel();
+            updatePositionBadge();
             
-            if (data.state) {
-                if (data.state.image) {
-                    imagePosition = data.state.image.position || imagePosition;
-                    updateImagePosition();
-                }
-            }
-        });
-        
-        socket.on('mouse-moved', (data) => {
-            if (data.clientId === socket.id) return;
-            
-            let clientCursor = document.getElementById('cursor-' + data.clientId);
-            if (!clientCursor) {
-                clientCursor = document.createElement('div');
-                clientCursor.className = 'mouse-cursor show';
-                clientCursor.id = 'cursor-' + data.clientId;
-                
-                const label = document.createElement('div');
-                label.className = 'mouse-cursor-label';
-                const client = clients.find(c => c.id === data.clientId);
-                label.textContent = client ? `从机 (${data.gridPosition.row},${data.gridPosition.col})` : '从机';
-                clientCursor.appendChild(label);
-                
-                mainContainer.appendChild(clientCursor);
+            if (data.state && data.state.image) {
+                imageGlobalPosition = data.state.image.position || imageGlobalPosition;
             }
             
-            const localX = data.x;
-            const localY = data.y;
-            
-            clientCursor.style.left = localX + 'px';
-            clientCursor.style.top = localY + 'px';
-        });
-        
-        socket.on('drag-moved', (data) => {
-            imagePosition.x = data.imageX;
-            imagePosition.y = data.imageY;
+            updateImageVisibility();
             updateImagePosition();
         });
         
+        socket.on('drag-moved', (data) => {
+            if (data.gridPosition.row === myPosition.row && 
+                data.gridPosition.col === myPosition.col) {
+                return;
+            }
+            
+            imageGlobalPosition.x = data.imageX;
+            imageGlobalPosition.y = data.imageY;
+            updateImagePosition();
+            updateImageVisibility();
+        });
+        
         socket.on('drag-started', (data) => {
-            isDragging = true;
         });
         
         socket.on('drag-ended', () => {
@@ -466,90 +422,116 @@
             connectedDevices.classList.add('show');
         }
         
-        function updateGridLayout() {
-            gridOverlay.innerHTML = '';
-            
-            const totalWidth = window.innerWidth;
-            const totalHeight = window.innerHeight;
-            
+        function updateInfoPanel() {
             document.getElementById('infoGridLayout').textContent = `${gridLayout.rows}x${gridLayout.cols}`;
             document.getElementById('infoDeviceCount').textContent = clients.length;
+            document.getElementById('infoMyPosition').textContent = `(${myPosition.row}, ${myPosition.col})`;
+        }
+        
+        function updatePositionBadge() {
+            positionBadge.textContent = `(${myPosition.row}, ${myPosition.col})`;
+        }
+        
+        function getVirtualCanvasSize() {
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
             
-            for (let row = 0; row < gridLayout.rows; row++) {
-                for (let col = 0; col < gridLayout.cols; col++) {
-                    const cellWidth = totalWidth / gridLayout.cols;
-                    const cellHeight = totalHeight / gridLayout.rows;
-                    
-                    const cell = document.createElement('div');
-                    cell.className = 'grid-cell';
-                    
-                    const isCurrentDevice = clients.some(c => 
-                        c.id === socket.id && 
-                        c.gridPosition.row === row && 
-                        c.gridPosition.col === col
-                    );
-                    
-                    if (isCurrentDevice) {
-                        cell.classList.add('active');
-                    }
-                    
-                    cell.style.width = cellWidth + 'px';
-                    cell.style.height = cellHeight + 'px';
-                    cell.style.left = (col * cellWidth) + 'px';
-                    cell.style.top = (row * cellHeight) + 'px';
-                    
-                    const label = document.createElement('div');
-                    label.className = 'grid-cell-label';
-                    label.textContent = `(${row}, ${col})`;
-                    cell.appendChild(label);
-                    
-                    gridOverlay.appendChild(cell);
-                }
+            return {
+                width: screenWidth * gridLayout.cols,
+                height: screenHeight * gridLayout.rows,
+                cellWidth: screenWidth,
+                cellHeight: screenHeight
+            };
+        }
+        
+        function getMyCellBounds() {
+            const canvas = getVirtualCanvasSize();
+            return {
+                left: myPosition.col * canvas.cellWidth,
+                top: myPosition.row * canvas.cellHeight,
+                right: (myPosition.col + 1) * canvas.cellWidth,
+                bottom: (myPosition.row + 1) * canvas.cellHeight,
+                width: canvas.cellWidth,
+                height: canvas.cellHeight
+            };
+        }
+        
+        function updateImageVisibility() {
+            const cellBounds = getMyCellBounds();
+            
+            const imageRight = imageGlobalPosition.x + imageWidth;
+            const imageBottom = imageGlobalPosition.y + imageHeight;
+            
+            const horizontalOverlap = imageGlobalPosition.x < cellBounds.right && 
+                                      imageRight > cellBounds.left;
+            const verticalOverlap = imageGlobalPosition.y < cellBounds.bottom && 
+                                    imageBottom > cellBounds.top;
+            
+            if (horizontalOverlap && verticalOverlap) {
+                imageContainer.style.display = 'block';
+            } else {
+                imageContainer.style.display = 'none';
             }
         }
         
         function updateImagePosition() {
-            draggableImage.style.left = imagePosition.x + 'px';
-            draggableImage.style.top = imagePosition.y + 'px';
+            const cellBounds = getMyCellBounds();
+            
+            const localX = imageGlobalPosition.x - cellBounds.left;
+            const localY = imageGlobalPosition.y - cellBounds.top;
+            
+            imageContainer.style.left = localX + 'px';
+            imageContainer.style.top = localY + 'px';
+        }
+        
+        function globalToLocal(globalX, globalY) {
+            const cellBounds = getMyCellBounds();
+            return {
+                x: globalX - cellBounds.left,
+                y: globalY - cellBounds.top
+            };
+        }
+        
+        function localToGlobal(localX, localY) {
+            const cellBounds = getMyCellBounds();
+            return {
+                x: localX + cellBounds.left,
+                y: localY + cellBounds.top
+            };
         }
         
         function handleMouseMove(e) {
-            const x = e.clientX;
-            const y = e.clientY;
-            
             if (isDragging) {
-                const deltaX = x - dragStartX;
-                const deltaY = y - dragStartY;
+                const deltaX = e.clientX - dragStartX;
+                const deltaY = e.clientY - dragStartY;
                 
-                imagePosition.x = dragImageStartX + deltaX;
-                imagePosition.y = dragImageStartY + deltaY;
+                imageGlobalPosition.x = dragImageStartX + deltaX;
+                imageGlobalPosition.y = dragImageStartY + deltaY;
                 
                 updateImagePosition();
+                updateImageVisibility();
                 
-                socket.emit('drag-move', { x, y });
+                socket.emit('drag-move', { 
+                    x: e.clientX, 
+                    y: e.clientY 
+                });
             }
-            
-            mouseCursor.style.left = x + 'px';
-            mouseCursor.style.top = y + 'px';
-            mouseCursor.classList.add('show');
-            
-            socket.emit('mouse-move', { x, y });
         }
         
-        draggableImage.addEventListener('mousedown', (e) => {
+        imageContainer.addEventListener('mousedown', (e) => {
             e.preventDefault();
             
             isDragging = true;
             dragStartX = e.clientX;
             dragStartY = e.clientY;
-            dragImageStartX = imagePosition.x;
-            dragImageStartY = imagePosition.y;
+            dragImageStartX = imageGlobalPosition.x;
+            dragImageStartY = imageGlobalPosition.y;
             
             socket.emit('drag-start', {
                 x: e.clientX,
                 y: e.clientY,
-                imageX: imagePosition.x,
-                imageY: imagePosition.y
+                imageX: imageGlobalPosition.x,
+                imageY: imageGlobalPosition.y
             });
         });
         
@@ -561,21 +543,14 @@
                 socket.emit('drag-end');
                 
                 socket.emit('update-state', {
-                    image: { position: imagePosition }
+                    image: { position: imageGlobalPosition }
                 });
             }
         });
         
         window.addEventListener('resize', () => {
-            updateGridLayout();
-        });
-        
-        mainContainer.addEventListener('mouseenter', () => {
-            mouseCursor.classList.add('show');
-        });
-        
-        mainContainer.addEventListener('mouseleave', () => {
-            mouseCursor.classList.remove('show');
+            updateImagePosition();
+            updateImageVisibility();
         });
     </script>
 </body>
